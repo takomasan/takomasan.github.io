@@ -1,0 +1,44 @@
+{%- if page.translation_key -%}
+  {%- assign translations = site.posts
+    | where: "translation_key", page.translation_key
+  -%}
+
+  {%- if translations.size > 1 -%}
+    <nav class="language-switcher" aria-label="Language selection">
+      <span class="language-switcher-label">
+        Language:
+      </span>
+
+      {%- for translation in translations -%}
+        {%- if translation.lang == page.lang -%}
+          <span
+            class="language-link current-language"
+            aria-current="page"
+          >
+            {%- if translation.lang == "ja" -%}
+              日本語
+            {%- elsif translation.lang == "en" -%}
+              English
+            {%- else -%}
+              {{ translation.lang }}
+            {%- endif -%}
+          </span>
+        {%- else -%}
+          <a
+            class="language-link"
+            href="{{ translation.url | relative_url }}"
+            lang="{{ translation.lang }}"
+          >
+            {%- if translation.lang == "ja" -%}
+              日本語
+            {%- elsif translation.lang == "en" -%}
+              English
+            {%- else -%}
+              {{ translation.lang }}
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+{%- endif -%}

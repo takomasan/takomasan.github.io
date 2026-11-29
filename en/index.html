@@ -1,0 +1,45 @@
+---
+layout: default
+title: Posts
+lang: en
+permalink: /en/
+---
+
+<div class="home" lang="en">
+
+  <h1 class="page-heading">Posts</h1>
+
+  {%- assign english_posts = site.posts
+    | where: "lang", "en"
+  -%}
+
+  {%- if english_posts.size > 0 -%}
+    <ul class="post-list">
+
+      {%- for post in english_posts -%}
+        <li>
+          <span class="post-meta">
+            {{ post.date | date: "%B %-d, %Y" }}
+          </span>
+
+          <h2>
+            <a
+              class="post-link"
+              href="{{ post.url | relative_url }}"
+            >
+              {{ post.title | escape }}
+            </a>
+          </h2>
+
+          {%- if site.show_excerpts -%}
+            {{ post.excerpt }}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+
+    </ul>
+  {%- else -%}
+    <p>There are no posts yet.</p>
+  {%- endif -%}
+
+</div>

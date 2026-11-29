@@ -1,0 +1,45 @@
+---
+layout: default
+title: 記事一覧
+lang: ja
+permalink: /
+---
+
+<div class="home" lang="ja">
+
+  <h1 class="page-heading">記事一覧</h1>
+
+  {%- assign japanese_posts = site.posts
+    | where: "lang", "ja"
+  -%}
+
+  {%- if japanese_posts.size > 0 -%}
+    <ul class="post-list">
+
+      {%- for post in japanese_posts -%}
+        <li>
+          <span class="post-meta">
+            {{ post.date | date: "%Y年%-m月%-d日" }}
+          </span>
+
+          <h2>
+            <a
+              class="post-link"
+              href="{{ post.url | relative_url }}"
+            >
+              {{ post.title | escape }}
+            </a>
+          </h2>
+
+          {%- if site.show_excerpts -%}
+            {{ post.excerpt }}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+
+    </ul>
+  {%- else -%}
+    <p>現在、記事はありません。</p>
+  {%- endif -%}
+
+</div>

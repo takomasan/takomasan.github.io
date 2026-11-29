@@ -1,0 +1,86 @@
+---
+layout: default
+---
+
+<article
+  class="post h-entry"
+  itemscope
+  itemtype="https://schema.org/BlogPosting"
+  lang="{{ page.lang | default: site.lang }}"
+>
+  <header class="post-header">
+
+    <h1
+      class="post-title p-name"
+      itemprop="name headline"
+    >
+      {{ page.title | escape }}
+    </h1>
+
+    {%- assign modified_date = page.last_modified_at
+      | default: page.updated_at
+      | default: page.date
+    -%}
+
+    <div class="post-meta">
+      <div>
+        {%- if page.lang == "ja" -%}
+          投稿日:
+        {%- else -%}
+          Published:
+        {%- endif -%}
+
+        <time
+          class="dt-published"
+          datetime="{{ page.date | date_to_xmlschema }}"
+          itemprop="datePublished"
+        >
+          {%- if page.lang == "ja" -%}
+            {{ page.date | date: "%Y年%-m月%-d日" }}
+          {%- else -%}
+            {{ page.date | date: "%B %-d, %Y" }}
+          {%- endif -%}
+        </time>
+      </div>
+
+      <div>
+        {%- if page.lang == "ja" -%}
+          最終更新日:
+        {%- else -%}
+          Updated:
+        {%- endif -%}
+
+        <time
+          datetime="{{ modified_date | date_to_xmlschema }}"
+          itemprop="dateModified"
+        >
+          {%- if page.lang == "ja" -%}
+            {{ modified_date | date: "%Y年%-m月%-d日" }}
+          {%- else -%}
+            {{ modified_date | date: "%B %-d, %Y" }}
+          {%- endif -%}
+        </time>
+      </div>
+
+      {%- if page.author -%}
+        <div>{{ page.author }}</div>
+      {%- endif -%}
+    </div>
+
+    {% include language-switcher.html %}
+
+  </header>
+
+  <div
+    class="post-content e-content"
+    itemprop="articleBody"
+  >
+    {{ content }}
+  </div>
+
+  <a
+    class="u-url"
+    href="{{ page.url | relative_url }}"
+    hidden
+  ></a>
+</article>

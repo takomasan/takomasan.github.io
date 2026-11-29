@@ -1,0 +1,52 @@
+# Basic information
+lang: ja
+timezone: Asia/Tokyo
+
+title: takomasan Blog
+description: 技術memo
+
+author:
+  name: takomasan
+
+# Public URL
+url: "https://takomasan.github.io"
+baseurl: ""
+
+# Theme
+theme: minima
+
+# Plugins
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Markdown
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  math_engine: mathjax
+  syntax_highlighter: rouge
+
+# Post URLs
+permalink: /:title/
+
+# Post list
+show_excerpts: false
+
+# Header pages
+header_pages:
+  - about.md
+
+# Logo text
+logo_text: Y
+
+# Social links
+github_username: takomasan
+
+# Exclude from build
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
