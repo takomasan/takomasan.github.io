@@ -2,7 +2,7 @@
 lang: ja
 timezone: Asia/Tokyo
 
-title: takomasan Blog
+title: "takomasan's Blog"
 description: 技術memo
 
 author:
@@ -39,9 +39,6 @@ header_pages:
 
 # Logo text
 logo_text: Y
-
-# Social links
-github_username: takomasan
 
 # Exclude from build
 exclude:
