@@ -33,12 +33,8 @@ permalink: /:title/
 # Post list
 show_excerpts: false
 
-# Header pages
-header_pages:
-  - about.md
-
 # Logo text
-logo_text: Y
+logo_text: T
 
 # Exclude from build
 exclude:

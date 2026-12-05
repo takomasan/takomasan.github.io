@@ -1,3 +1,25 @@
-{%- comment -%}
-Override Minima's default footer. Profile links live on the About page.
-{%- endcomment -%}
+<footer class="site-footer">
+  <div class="wrapper footer-content">
+    <p>
+      {%- if page.lang == 'en' -%}
+        I'm interested in performance engineering.
+      {%- else -%}
+        パフォーマンスエンジニアリングに興味があります。
+      {%- endif -%}
+    </p>
+    <nav class="footer-links" aria-label="{% if page.lang == 'en' %}Profiles{% else %}プロフィール{% endif %}">
+      <a href="https://github.com/takomasan">
+        <svg class="svg-icon" aria-hidden="true" focusable="false">
+          <use href="{{ '/assets/minima-social-icons.svg#github' | relative_url }}"></use>
+        </svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/takuya-yamashiro-64a2a8306/">
+        <svg class="svg-icon" aria-hidden="true" focusable="false">
+          <use href="{{ '/assets/minima-social-icons.svg#linkedin' | relative_url }}"></use>
+        </svg>
+        LinkedIn
+      </a>
+    </nav>
+  </div>
+</footer>

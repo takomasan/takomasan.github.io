@@ -96,6 +96,31 @@ $content-width: 800px;
 /* メニューを右側へ */
 .site-nav {
   margin-left: auto;
+  position: static;
+  border: 0;
+  background: transparent;
+  line-height: inherit;
+}
+
+.site-nav .page-link {
+  padding: 0;
+}
+
+/* フッター */
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.footer-content p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
 }
 
 /* ページ本文 */
