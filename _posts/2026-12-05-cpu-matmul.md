@@ -13,6 +13,7 @@ last_modified_at: 2026-12-05 12:09:19 +0900
 この記事では、行列積の計算が内部でどう行われているかを説明し、段階的に高速化していく方法を説明します。
 学ぶ上で以下の記事が参考になりました。
 * <https://cs.stanford.edu/people/shadjis/blas.html>
+* <https://siboehm.com/articles/22/Fast-MMM-on-CPU>
 * <https://salykova.github.io/matmul-cpu>
 
 高速化を考える上で重要なのは以下の点です:

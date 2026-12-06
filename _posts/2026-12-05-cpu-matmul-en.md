@@ -11,9 +11,10 @@ When I first learned how to optimize matrix multiplication, I didn't know enough
 
 Two questions guide the walkthrough. How much work can we do with the data we've already loaded? And given how the data is laid out in memory, in what order should we read it?
 
-These two resources helped me understand the topic.
+These resources helped me understand the topic.
 
 - <https://cs.stanford.edu/people/shadjis/blas.html>
+- <https://siboehm.com/articles/22/Fast-MMM-on-CPU>
 - <https://salykova.github.io/matmul-cpu>
 
 > The code and memory-access patterns in this article are deliberately simplified to illustrate the optimizations. Actual register and cache usage, as well as performance, depend on the CPU, compiler, and matrix dimensions.
