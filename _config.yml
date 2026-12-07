@@ -3,7 +3,8 @@ lang: ja
 timezone: Asia/Tokyo
 
 title: "takomasan's Blog"
-description: 技術memo
+description: >-
+  パフォーマンスエンジニアリング、CPU最適化、データ処理、LLM推論に関する技術ブログ。
 
 author:
   name: takomasan
@@ -19,6 +20,7 @@ theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 # Markdown
 markdown: kramdown
@@ -40,6 +42,7 @@ logo_text: T
 exclude:
   - scripts
   - README.md
+  - README_IMAGE.md
   - Gemfile
   - Gemfile.lock
   - vendor
