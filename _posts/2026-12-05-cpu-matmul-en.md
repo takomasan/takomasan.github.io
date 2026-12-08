@@ -5,6 +5,7 @@ lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
+last_modified_at: 2026-12-08 20:37:36 +0900
 ---
 
 When I first learned how to optimize matrix multiplication, I didn't know enough about how CPUs access memory to build a clear mental model of what the code was doing. I wrote this article to bridge that gap. It walks through how a CPU computes a matrix product and how to make that computation faster, one change at a time.
@@ -134,14 +135,14 @@ For a row-major `K × N` matrix `B`, the element at row `k` and column `n` has t
 
 ```text
 # Accessing elements in one row (row-major order)
-B[k*N+n], B[k*N+(n+1)], B[k*N+(n+2)], ...
+B[k*N+n], B[k*N+(n+1)], B[k*N+(n+2)], ...  // elements at (k,n), (k,n+1), (k,n+2), ...
 ```
 
 Scanning down a column advances by `N` elements at a time.
 
 ```text
 # Accessing elements in one column (row-major order)
-B[0*N+n], B[1*N+n], B[2*N+n], ...
+B[0*N+n], B[1*N+n], B[2*N+n], ...  // elements at (0,n), (1,n), (2,n), ...
 ```
 
 With row-major storage, scanning across a row usually makes better use of each cache line. With column-major storage, the contiguous direction is down a column. The relationship between memory layout and access order helps explain the loop reordering and SIMD optimizations in the next sections.
