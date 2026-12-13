@@ -5,7 +5,7 @@ lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
-last_modified_at: 2026-12-13 22:29:18 +0900
+last_modified_at: 2026-12-13 22:38:26 +0900
 ---
 
 When I first learned how to optimize matrix multiplication, I didn't know enough about how CPUs access memory to build a clear mental model of what the code was doing. I wrote this article to bridge that gap. It walks through how a CPU computes a matrix product and how to make that computation faster, one change at a time.
@@ -95,7 +95,7 @@ We'll apply the same idea to tiling in Section 3.4.
 
 #### 2.2.2 Access Contiguous Elements
 
-**Data in memory is laid out in a one-dimensional address space.** This lets us describe pieces of data as adjacent or far apart based on their addresses.
+**Data in memory is laid out linearly.** This lets us describe pieces of data as adjacent or far apart based on their addresses.
 
 Accessing nearby memory addresses in succession helps the CPU use its cache efficiently.
 
