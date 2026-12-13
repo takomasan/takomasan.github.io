@@ -5,7 +5,7 @@ lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
-last_modified_at: 2026-12-08 20:37:36 +0900
+last_modified_at: 2026-12-13 22:29:18 +0900
 ---
 
 When I first learned how to optimize matrix multiplication, I didn't know enough about how CPUs access memory to build a clear mental model of what the code was doing. I wrote this article to bridge that gap. It walks through how a CPU computes a matrix product and how to make that computation faster, one change at a time.
@@ -95,6 +95,10 @@ We'll apply the same idea to tiling in Section 3.4.
 
 #### 2.2.2 Access Contiguous Elements
 
+**Data in memory is laid out in a one-dimensional address space.** This lets us describe pieces of data as adjacent or far apart based on their addresses.
+
+Accessing nearby memory addresses in succession helps the CPU use its cache efficiently.
+
 Caches move data in fixed-size chunks called [cache lines](https://gameprogrammingpatterns.com/data-locality.html). When the CPU loads an element into cache, it also brings in any neighboring elements that share that cache line.
 
 Suppose `data` is stored contiguously. Accessing `data[0]` can bring `data[1]` and `data[2]` into cache at the same time, so they may already be there by the time we access them.
@@ -106,7 +110,7 @@ Memory layout
     |_______________ cache line ________________|
 ```
 
-With widely spaced accesses, we may use just one element from each cache line we fetch. Accessing nearby memory addresses in succession makes better use of those cache lines. This access pattern exhibits **spatial locality**.
+With widely spaced accesses, we may use just one element from each cache line we fetch. Accessing nearby elements lets us use more of each cache line. This access pattern exhibits **spatial locality**.
 
 As we optimize matrix multiplication, we'll look for ways to reuse data soon after loading it and to access nearby memory addresses in succession.
 
@@ -119,7 +123,7 @@ A matrix is conceptually a two-dimensional array of elements.
 4 5 6
 ```
 
-In memory, its elements occupy a linear sequence of addresses. Two common layouts are **row-major**, which places the elements of each row next to one another, and **column-major**, which does the same for each column.
+As discussed above, memory addresses are one-dimensional, so we need a way to lay out the elements of a two-dimensional matrix in a linear sequence. Two common layouts are **row-major**, which places the elements of each row next to one another, and **column-major**, which does the same for each column.
 
 ```text
 # Row-major order in memory
