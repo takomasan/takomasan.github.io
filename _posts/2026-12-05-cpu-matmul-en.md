@@ -5,12 +5,17 @@ lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
-last_modified_at: 2026-12-13 22:38:26 +0900
+last_modified_at: 2026-12-19 10:56:43 +0900
 ---
 
 When I first learned how to optimize matrix multiplication, I didn't know enough about how CPUs access memory to build a clear mental model of what the code was doing. I wrote this article to bridge that gap. It walks through how a CPU computes a matrix product and how to make that computation faster, one change at a time.
 
-Two questions guide the walkthrough. How much work can we do with the data we've already loaded? And given how the data is laid out in memory, in what order should we read it?
+Understanding the CPU's memory hierarchy helps us answer two questions that will guide our optimizations.
+
+- How can we make efficient use of the data we've already loaded?
+- Given how the data is laid out in memory, in what order should we read it?
+
+We'll first look at the CPU's memory hierarchy and then optimize our matrix multiplication code step by step, keeping these questions in mind.
 
 These resources helped me understand the topic.
 
