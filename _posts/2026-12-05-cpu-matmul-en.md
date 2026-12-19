@@ -1,11 +1,11 @@
 ---
 layout: post
-title: "How to Optimize Matrix Multiplication on a CPU"
+title: "How to Think About Optimizing Matrix Multiplication on a CPU"
 lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
-last_modified_at: 2026-12-19 11:24:10 +0900
+last_modified_at: 2026-12-19 14:28:19 +0900
 ---
 
 This is the explanation I wish I'd had when I was learning how to optimize matrix multiplication.
