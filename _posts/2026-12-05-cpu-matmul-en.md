@@ -5,10 +5,18 @@ lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
-last_modified_at: 2026-12-19 10:56:43 +0900
+last_modified_at: 2026-12-19 11:24:10 +0900
 ---
 
-When I first learned how to optimize matrix multiplication, I didn't know enough about how CPUs access memory to build a clear mental model of what the code was doing. I wrote this article to bridge that gap. It walks through how a CPU computes a matrix product and how to make that computation faster, one change at a time.
+This is the explanation I wish I'd had when I was learning how to optimize matrix multiplication.
+
+I learned primarily from the following articles.
+
+- <https://cs.stanford.edu/people/shadjis/blas.html>
+- <https://siboehm.com/articles/22/Fast-MMM-on-CPU>
+- <https://salykova.github.io/matmul-cpu>
+
+As I read through them, I realized I didn't know enough about how CPUs access memory, and I found it difficult to visualize what the code was actually computing. In this article, I'll try to fill in those gaps.
 
 Understanding the CPU's memory hierarchy helps us answer two questions that will guide our optimizations.
 
@@ -16,12 +24,6 @@ Understanding the CPU's memory hierarchy helps us answer two questions that will
 - Given how the data is laid out in memory, in what order should we read it?
 
 We'll first look at the CPU's memory hierarchy and then optimize our matrix multiplication code step by step, keeping these questions in mind.
-
-These resources helped me understand the topic.
-
-- <https://cs.stanford.edu/people/shadjis/blas.html>
-- <https://siboehm.com/articles/22/Fast-MMM-on-CPU>
-- <https://salykova.github.io/matmul-cpu>
 
 > The code and memory-access patterns in this article are deliberately simplified to illustrate the optimizations. Actual register and cache usage, as well as performance, depend on the CPU, compiler, and matrix dimensions.
 
