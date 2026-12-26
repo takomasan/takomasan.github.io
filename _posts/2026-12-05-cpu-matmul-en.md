@@ -5,7 +5,7 @@ lang: en
 translation_key: cpu-matmul
 permalink: /en/cpu-matmul/
 date: 2026-12-05 16:20:36 +0900
-last_modified_at: 2026-12-19 14:28:19 +0900
+last_modified_at: 2026-12-26 11:44:37 +0900
 ---
 
 This is the explanation I wish I'd had when I was learning how to optimize matrix multiplication.
@@ -121,7 +121,8 @@ With widely spaced accesses, we may use just one element from each cache line we
 
 As we optimize matrix multiplication, we'll look for ways to reuse data soon after loading it and to access nearby memory addresses in succession.
 
-### 2.3 Matrix Memory Layout
+### 2.3 Matrix Memory Layout: Row-Major, Column-Major
+{: id="23-matrix-memory-layout"}
 
 A matrix is conceptually a two-dimensional array of elements.
 

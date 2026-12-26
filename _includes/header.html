@@ -17,7 +17,15 @@
       {{ site.title | escape }}
     </a>
 
-    <nav class="site-nav" aria-label="{% if page.lang == 'en' %}Language{% else %}言語{% endif %}">
+    <nav class="site-nav" aria-label="{% if page.lang == 'en' %}Site navigation{% else %}サイト内ナビゲーション{% endif %}">
+      <a
+        class="page-link"
+        href="{{ '/about/' | relative_url }}"
+        hreflang="ja"
+        {% if page.url == '/about/' %}aria-current="page"{% endif %}
+      >
+        About
+      </a>
       <a
         class="page-link language-menu-link{% if page.lang == 'en' %} current-language{% endif %}"
         href="{{ '/en/' | relative_url }}"
